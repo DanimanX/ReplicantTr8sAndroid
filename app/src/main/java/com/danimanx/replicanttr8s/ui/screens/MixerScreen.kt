@@ -276,6 +276,7 @@ private fun MasterStrip(
                 label = "DRIVE",
                 valueText = "${(state.master.drive * 100).roundToInt()}",
                 accent = Amber,
+                defaultValue = 0.10f,
                 modifier = Modifier.weight(1f)
             )
             MiniKnob(
@@ -284,6 +285,7 @@ private fun MasterStrip(
                 label = "REV",
                 valueText = "${(state.master.reverb * 100).roundToInt()}",
                 accent = Cyan,
+                defaultValue = 0.50f,
                 modifier = Modifier.weight(1f)
             )
             MiniKnob(
@@ -292,6 +294,7 @@ private fun MasterStrip(
                 label = "DLY",
                 valueText = "${(state.master.delay * 100).roundToInt()}",
                 accent = Cyan,
+                defaultValue = 0.45f,
                 modifier = Modifier.weight(1f)
             )
         }

@@ -100,7 +100,7 @@ Open **MIDI** from the bottom bar or navigation rail:
 - **MIDI 2.0 UMP** translation on Android 13+ for UMP-capable devices, with MIDI 1.0 byte-stream fallback.
 - **24 PPQN clock out**, **external clock in**, **start/stop/continue**, song position, channel filter.
 - Live monitor with direction, hex bytes, human-readable description and timestamps.
-- GM drum note map (notes 36–51 plus chromatic C3–A3).
+- Extended GM drum note map (notes 35–59, including 52/53/54/55/59) plus chromatic C1–A1 (24–34) and C3–A3 (60–70).
 - Auto-reconnect of the last used input/output.
 
 See [docs/MIDI_USB.md](docs/MIDI_USB.md) for the full menu guide.

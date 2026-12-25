@@ -321,10 +321,10 @@ private fun PerformancePanel(
                 KnobCell("DECAY", channel?.decay ?: 0.5f, color, pct(channel?.decay ?: 0.5f)) {
                     engine.setChannelParam(state.selectedChannel, ChannelParam.DECAY, it)
                 }
-                KnobCell("REVERB", channel?.reverb ?: 0.2f, color, pct(channel?.reverb ?: 0.2f)) {
+                KnobCell("REVERB", channel?.reverb ?: 0f, color, pct(channel?.reverb ?: 0f)) {
                     engine.setChannelParam(state.selectedChannel, ChannelParam.REVERB, it)
                 }
-                KnobCell("DELAY", channel?.delay ?: 0.1f, color, pct(channel?.delay ?: 0.1f)) {
+                KnobCell("DELAY", channel?.delay ?: 0f, color, pct(channel?.delay ?: 0f)) {
                     engine.setChannelParam(state.selectedChannel, ChannelParam.DELAY, it)
                 }
                 KnobCell("CTRL", channel?.ctrl ?: 0.5f, color, pct(channel?.ctrl ?: 0.5f)) {
@@ -376,12 +376,12 @@ private fun PerformancePanel(
                         KnobCell("DECAY", channel?.decay ?: 0.5f, color, pct(channel?.decay ?: 0.5f)) {
                             engine.setChannelParam(state.selectedChannel, ChannelParam.DECAY, it)
                         }
-                        KnobCell("REVERB", channel?.reverb ?: 0.2f, color, pct(channel?.reverb ?: 0.2f)) {
+                        KnobCell("REVERB", channel?.reverb ?: 0f, color, pct(channel?.reverb ?: 0f)) {
                             engine.setChannelParam(state.selectedChannel, ChannelParam.REVERB, it)
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        KnobCell("DELAY", channel?.delay ?: 0.1f, color, pct(channel?.delay ?: 0.1f)) {
+                        KnobCell("DELAY", channel?.delay ?: 0f, color, pct(channel?.delay ?: 0f)) {
                             engine.setChannelParam(state.selectedChannel, ChannelParam.DELAY, it)
                         }
                         KnobCell("CTRL", channel?.ctrl ?: 0.5f, color, pct(channel?.ctrl ?: 0.5f)) {
@@ -441,7 +441,12 @@ private fun KnobCell(
         valueText = valueText,
         accent = color,
         size = 50.dp,
-        defaultValue = if (label == "LEVEL") 1f else if (label == "TUNE" || label == "CTRL") 0.5f else 0.2f
+        defaultValue = when (label) {
+            "LEVEL" -> 1f
+            "TUNE", "DECAY", "CTRL" -> 0.5f
+            "REVERB", "DELAY" -> 0f
+            else -> 0.5f
+        }
     )
 }
 
@@ -843,6 +848,7 @@ private fun MasterPanel(
                 label = "VOLUME",
                 valueText = pct(state.master.volume),
                 accent = Cyan,
+                defaultValue = 0.85f,
                 modifier = Modifier.weight(1f)
             )
             MiniKnob(
@@ -851,6 +857,7 @@ private fun MasterPanel(
                 label = "DRIVE",
                 valueText = pct(state.master.drive),
                 accent = Amber,
+                defaultValue = 0.10f,
                 modifier = Modifier.weight(1f)
             )
             MiniKnob(
@@ -859,6 +866,7 @@ private fun MasterPanel(
                 label = "REVERB",
                 valueText = pct(state.master.reverb),
                 accent = Cyan,
+                defaultValue = 0.50f,
                 modifier = Modifier.weight(1f)
             )
             MiniKnob(
@@ -867,6 +875,7 @@ private fun MasterPanel(
                 label = "DELAY",
                 valueText = pct(state.master.delay),
                 accent = Cyan,
+                defaultValue = 0.45f,
                 modifier = Modifier.weight(1f)
             )
             MiniKnob(
